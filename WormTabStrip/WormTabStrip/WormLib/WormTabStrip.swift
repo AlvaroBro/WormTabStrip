@@ -576,19 +576,17 @@ import UIKit
                 let prevTab = tabs[currentTabIndex - 1]
                 let currentTab = tabs[currentTabIndex]
                 let sizeDiff: CGFloat = prevTab.frame.size.width - currentTab.frame.size.width
-                let nextDistance:CGFloat = calculateNextMoveDistance(gap: gap, nextTotal: getNextTotalWormingDistance(index: currentTabIndex-1, adjustment: eyStyle.wormStyle == .notWormyLine ? -sizeDiff : 0))
+                let nextDistance:CGFloat = calculateNextMoveDistance(gap: gap, nextTotal: getNextTotalWormingDistance(index: currentTabIndex-1, adjustment: 0))
                  //print(nextDistance)
                 setWidthAndHeightOfWormForDistance(distance: nextDistance)
-                let prevWormX: CGFloat = worm.frame.origin.x;
                 worm.frame.origin.x = currentWormX - nextDistance // necesario para que sea progresivo (tanto wormy como no wormy)
                 if eyStyle.wormStyle == .notWormyLine {
                     let tabsDistance: CGFloat = currentTab.frame.origin.x - prevTab.frame.origin.x
-                    let traveledDistance: CGFloat = currentTab.frame.origin.x - prevWormX
+                    let traveledDistance: CGFloat = currentTab.frame.origin.x - worm.frame.origin.x
                     let progess: CGFloat = traveledDistance / tabsDistance
                     let delta: CGFloat = progess * sizeDiff
                     //print(delta)
                     let intermediateWidth: CGFloat = currentTab.frame.size.width + delta
-                    worm.frame.origin.x -= delta
                     worm.frame.size.width = intermediateWidth
                 }
             }
